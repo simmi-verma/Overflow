@@ -26,6 +26,7 @@ const userSchema=new mongoose.Schema(
             required:[true, "Email is required"],
             unique: true,
             lowercase: true,
+            index:true,
             trim : true, 
             match:[/^\S+@\S+\.\S+$/, " Invalid email format"],
         },
@@ -62,10 +63,9 @@ userSchema.index({role:1, isActive:1});
 
 //Hash password-- runs automatically before saving into the document
 userSchema.pre("save", async function (next){
-    if(!this.isModified("password")) return next();
+    if(!this.isModified("password")) return ;
     const salt=await bcrypt.genSalt(12);
     this.password=await bcrypt.hash(this.password, salt);
-    next();
 
 });
 

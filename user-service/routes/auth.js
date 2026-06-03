@@ -1,6 +1,6 @@
 const express=require("express");
 const router=express.Router();
-const {register, login}=require("../controllers/authControllers")
+const {register, login, logout}=require("../controllers/authControllers")
 const {body}=require("express-validator")
 
 const registerValidation=[
@@ -27,6 +27,9 @@ const loginValidation=[
     body("password").notEmpty().withMessage("password required"),
 ]
 router.post("/register", registerValidation, register);
-router.post("/login" , loginValidation,login);
+router.post("/login",loginValidation, login );
+router.post("/logout" , logout);
+module.exports=router;
+
 
 module.export=router;

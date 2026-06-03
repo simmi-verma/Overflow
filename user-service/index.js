@@ -1,14 +1,26 @@
 const express=require("express");
 const mongoose=require("mongoose")
+const cors=require("cors");
 const app=express();
 const port=3001;
-
+require("dotenv").config();
 
 const authRoutes=require("./routes/auth");
 const userRoutes=require("./routes/users");
 
+app.use(express.json());
+app.use(cors({
+    origin:process.env.ALLOWED_ORIGIN?.spit(",")|| "*",
+    allowedHeaders:["Content-Type", "Authorization"],
+    
+}))
+app.use(express.json({limit:"10kb"})); // limit payload size
+app.use(express.urlencoded({extended: true}));
+
+
 app.use("/auth", authRoutes);
-app.use("/users", userRoues);
+app.use("/users", userRoutes);
+
 //--Mongodb connection-----
 const connectDB=async()=>{
     try{
