@@ -2,7 +2,7 @@ const jwt =require("jsonwebtoken");
 const {validationResult}=require("express-validator");
 require("dotenv").config();
 const User=require("../models/user");
-
+const bcrypt=require("bcryptjs")
 const generateToken=(userId, role)=>{
     // used to access protected api
     const accessToken=jwt.sign(
@@ -22,6 +22,7 @@ console.log("JWT_SECRET:", process.env.JWT_SECRET);
 console.log("JWT_REFRESH_SECRET:", process.env.JWT_REFRESH_SECRET);
 
 const register=async (req, res)=>{
+    console.log(req.body)
     try{
         const errors=validationResult(req);
         if(!errors.isEmpty()){
